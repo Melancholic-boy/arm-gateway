@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "run_seconds": 0,
+  "storage": {
+    "path": "../data/gateway.db",
+    "max_records": 10000,
+    "queue_capacity": 16
+  },
+  "mqtt": {
+    "enabled": false,
+    "port": 18883,
+    "retry_ms": 1000
+  },
+  "status": {
+    "enabled": true,
+    "port": 9007
+  },
+  "worker_groups": [
+    {"name": "normal", "threads": 1, "queue_capacity": 2},
+    {"name": "isolated", "threads": 1, "queue_capacity": 2}
+  ],
+  "devices": [
+    {
+      "id": "normal-sensor",
+      "address": "127.0.0.1",
+      "port": 1502,
+      "unit_id": 1,
+      "response_timeout_ms": 300,
+      "interval_ms": 200,
+      "retry_ms": 1000,
+      "worker_group": "normal"
+    },
+    {
+      "id": "slow-sensor",
+      "address": "127.0.0.1",
+      "port": 1503,
+      "unit_id": 1,
+      "response_timeout_ms": 800,
+      "interval_ms": 200,
+      "retry_ms": 1000,
+      "worker_group": "isolated"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+    "cmake.buildDirectory": "${workspaceFolder}/build/v2-native",
+    "cmake.configureOnOpen": true
+}

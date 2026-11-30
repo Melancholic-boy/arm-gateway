@@ -1,0 +1,1 @@
+obj-m := gateway_sample_key.o

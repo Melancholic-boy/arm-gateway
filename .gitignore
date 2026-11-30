@@ -1,0 +1,4 @@
+/build/
+/artifacts/
+/examples/*/build/
+/data/
